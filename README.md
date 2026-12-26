@@ -1,11 +1,11 @@
-﻿#Windows 常用指令集
+#Windows 常用指令集
 
 [![构建 EXE](https://github.com/112-a-eng/win-toolkit/actions/workflows/build-exe.yml/badge.svg)](https://github.com/112-a-eng/win-toolkit/actions/workflows/build-exe.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D4.svg)](#)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207-5391FE.svg)](#)
 
-给 Windows 用户的一套「命令行 + 图形界面」工具集：**19 章命令速查手册** + **13 个实用脚本**
+给 Windows 用户的一套「命令行 + 图形界面」工具集：**19 章命令速查手册** + **14 个实用脚本**
 + **零依赖图形工具台**，外加一个 245 KB 的单文件 EXE 和免管理员的 MSI 安装包。
 纯 PowerShell + WinForms 实现，不需要安装任何第三方组件。
 
@@ -28,14 +28,14 @@
 
 左侧选工具、右侧填参数、点「▶ 运行」，输出实时彩色显示；任务跑在独立 Runspace 里，界面不会卡死。
 
-- **15 个入口**：13 个功能工具 + 常用命令速查 + 系统工具面板（一键打开服务 / 设备管理器 / 磁盘管理等 18 个系统面板）
+- **16 个入口**：14 个功能工具 + 常用命令速查 + 系统工具面板（一键打开服务 / 设备管理器 / 磁盘管理等 18 个系统面板）
 - 枚举参数用下拉框选，目录和 CSV 路径带「...」选择按钮
 - 危险操作（结束进程 / 清空回收站 / 镜像同步 / 真正改名 / 重置网络）运行前弹窗二次确认
 - 非管理员启动时，右上角提供「以管理员身份重启」
 - 觉得字小可以加缩放：`.\图形工具台.ps1 -UiScale 1.5`（默认 1.3，布局结构不变、只等比放大）
 - 界面自检（不开窗口）：`powershell -ExecutionPolicy Bypass -File .\图形工具台.ps1 -SelfTest`
 
-## 工具一览（15 个）
+## 工具一览（16 个）
 
 | 工具 | 做什么 |
 | --- | --- |
@@ -52,6 +52,7 @@
 | 服务管理 | 查询筛选服务，可启停 / 重启 / 改启动类型，含关键服务禁用风险提示 |
 | 环境变量 | 查看 / 设置 / 删除用户级与系统级变量，PATH 追加自动去重 |
 | 系统修复 | SFC / DISM / DNS 刷新 / 网络重置 / 更新缓存 / 图标缓存，标明耗时与风险 |
+| 远程CMD | 在另一台装了本工具包的电脑上执行命令行：一端开监听、一端连过去，口令认证，只在运行期间监听 |
 | 常用命令速查 | 把常用命令清单直接输出到界面 |
 | 系统工具面板 | 一键打开服务 / 设备管理器 / 磁盘管理 / 事件查看器 / 启动文件夹等 |
 
@@ -69,7 +70,7 @@
 .\build\build-msi.ps1              # 打包 MSI（WiX v3，首次运行自动下载工具链）
 .\build\test-gui-handlers.ps1      # 界面事件回归测试（防按钮点了报「找不到指定的文件」）
 .\build\capture-screenshot.ps1     # 自动开窗 + 点运行 + 抓图，重新生成上面的截图
-.\build\test-all.ps1               # 全量自测：13 个脚本 + 界面 + EXE + MSI 一次跑完（42 项）
+.\build\test-all.ps1               # 全量自测：14 个脚本 + 界面 + EXE + MSI 一次跑完（42 项）
 ```
 
 > 全量自测的最新结果放在 [docs/测试报告.md](docs/测试报告.md)，一条命令即可复现：.\build\test-all.ps1。

@@ -6,8 +6,8 @@
 
       A. 静态检查   所有 .ps1 的语法与 UTF-8 BOM、工具与脚本是否一一对应、
                     CI 工作流是否包含 MSI 构建、winget 清单是否通过官方校验
-      B. 脚本实跑   13 个脚本各跑一次（全部使用安全参数：不真删文件、不改网络、不动系统服务）
-      C. 图形界面   界面自检（15 个面板）、事件处理回归测试（真实拉起 mmc.exe）
+      B. 脚本实跑   14 个脚本各跑一次（全部使用安全参数：不真删文件、不改网络、不动系统服务）
+      C. 图形界面   界面自检（16 个面板）、事件处理回归测试（真实拉起 mmc.exe）
       D. 单文件EXE  内嵌资源清单、独立模式解包、真实开窗
       E. MSI 安装包 静默安装 → 核对文件/快捷方式/卸载项 → 卸载 → 核对清理（可用 -SkipMsi 跳过）
 
@@ -168,7 +168,7 @@ foreach ($m in [regex]::Matches($guiText, "Script = '([^']+\.ps1)'")) {
     if (-not (Test-Path -LiteralPath (Join-Path $scriptDir $m.Groups[1].Value))) { $missing += $m.Groups[1].Value }
 }
 $sw.Stop()
-Add-Result '界面引用的 13 个脚本都存在' ($missing.Count -eq 0) $(if ($missing.Count) { ($missing -join ', ') } else { '全部存在' }) $sw.Elapsed.TotalSeconds
+Add-Result '界面引用的 14 个脚本都存在' ($missing.Count -eq 0) $(if ($missing.Count) { ($missing -join ', ') } else { '全部存在' }) $sw.Elapsed.TotalSeconds
 
 $sw = [System.Diagnostics.Stopwatch]::StartNew()
 $wf = Join-Path $root '.github\workflows\build-exe.yml'
@@ -183,7 +183,7 @@ $sw.Stop()
 Add-Result 'winget 清单官方校验' ($v -match 'succeeded') $(if ($v -match 'succeeded') { 'Manifest validation succeeded' } else { $v.Trim() }) $sw.Elapsed.TotalSeconds
 
 # ============================================================
-Write-Section 'B. 13 个脚本实跑（安全参数）'
+Write-Section 'B. 14 个脚本实跑（安全参数）'
 # ============================================================
 # 准备沙盒：临时目录 + 几个文件
 $sandbox = Join-Path $script:TmpRoot 'sandbox'
@@ -227,6 +227,7 @@ Test-Script '12 环境变量(写入)'     '12-环境变量.ps1'   @{ Scope = 'Us
 Test-Script '12 环境变量(删除)'     '12-环境变量.ps1'   @{ Scope = 'User'; Action = 'remove'; Name = 'DSH_SELFTEST'; Yes = $true } '删除'
 Test-Script '13 系统修复(清单)'     '13-系统修复.ps1'   @{ List = $true }                                '可用修复项'
 Test-Script '13 系统修复(DNS刷新)'  '13-系统修复.ps1'   @{ FlushDns = $true; Yes = $true }               '成功'
+Test-Script '14 远程CMD(自检)'      '14-远程CMD.ps1'    @{ SelfTest = $true }                            '自检通过' 60
 
 # 12 写入的变量是否真的落地并清干净
 $sw = [System.Diagnostics.Stopwatch]::StartNew()
@@ -269,7 +270,7 @@ if (-not $lp.HasExited) { Stop-Process -Id $lp.Id -Force -ErrorAction SilentlyCo
 
 # ============================================================Write-Section 'C. 图形界面'
 # ============================================================
-Test-Script '界面自检（15 个面板）' '..\图形工具台.ps1' @{ SelfTest = $true } 'SelfTest] 通过' 180
+Test-Script '界面自检（16 个面板）' '..\图形工具台.ps1' @{ SelfTest = $true } 'SelfTest] 通过' 180
 
 Test-Script '界面自检（-UiScale 1.5）' '..\图形工具台.ps1' @{ SelfTest = $true; UiScale = 1.5 } 'SelfTest] 通过' 180
 Test-Script '界面自检（-UiScale 1.0）' '..\图形工具台.ps1' @{ SelfTest = $true; UiScale = 1.0 } 'SelfTest] 通过' 180
@@ -291,10 +292,10 @@ if (-not $SkipExe) {
     if (Test-Path $exe) {
         $asm = [System.Reflection.Assembly]::LoadFile($exe)
         $names = @($asm.GetManifestResourceNames())
-        $need = @('gui.ps1', 's01.ps1', 's13.ps1', 'menu.ps1', 'readme.md', 'cheatsheet.md')
+        $need = @('gui.ps1', 's01.ps1', 's13.ps1', 's14.ps1', 'menu.ps1', 'readme.md', 'cheatsheet.md')
         $lack = @($need | Where-Object { $names -notcontains $_ })
         $sw.Stop()
-        Add-Result ("EXE 内嵌资源（{0} 个）" -f $names.Count) ($lack.Count -eq 0) $(if ($lack.Count) { '缺少: ' + ($lack -join ',') } else { '19 个资源齐全' }) $sw.Elapsed.TotalSeconds
+        Add-Result ("EXE 内嵌资源（{0} 个）" -f $names.Count) ($lack.Count -eq 0) $(if ($lack.Count) { '缺少: ' + ($lack -join ',') } else { '资源齐全' }) $sw.Elapsed.TotalSeconds
     } else {
         $sw.Stop(); Add-Result 'EXE 内嵌资源' $false 'EXE 不存在' 0
     }

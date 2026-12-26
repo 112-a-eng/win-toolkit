@@ -47,6 +47,7 @@ $map = [ordered]@{
     's11.ps1'      = (Join-Path $root 'scripts\11-服务管理.ps1')
     's12.ps1'      = (Join-Path $root 'scripts\12-环境变量.ps1')
     's13.ps1'      = (Join-Path $root 'scripts\13-系统修复.ps1')
+    's14.ps1'      = (Join-Path $root 'scripts\14-远程CMD.ps1')
     'menu.ps1'     = (Join-Path $root 'scripts\menu.ps1')
     'run.bat'      = (Join-Path $root 'scripts\run.bat')
     'launcher.bat' = (Join-Path $root '启动图形工具台.bat')

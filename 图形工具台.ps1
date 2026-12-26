@@ -223,6 +223,18 @@ $script:Tools = @(
         )
     }
     @{
+        Name = '远程CMD'; Script = '14-远程CMD.ps1'
+        Desc = '在另一台装了本工具的电脑上执行命令行：一端开监听、一端连过去，口令认证'
+        Fields = @(
+            @{ Name = 'Mode';     Label = '模式';           Kind = 'choice'; Default = 'server'; Width = 95; Options = @('server','client') }
+            @{ Name = 'Listen';   Label = '监听地址(服务端)'; Kind = 'text';  Default = '0.0.0.0'; Width = 110 }
+            @{ Name = 'Port';     Label = '端口';           Kind = 'int';    Default = '4444'; Width = 60 }
+            @{ Name = 'Password'; Label = '口令(空=自动生成)'; Kind = 'text';  Default = '';  Width = 120 }
+            @{ Name = 'Target';   Label = '远端地址(客户端)'; Kind = 'text';  Default = '';  Width = 130 }
+            @{ Name = 'Command';  Label = '命令(客户端)';    Kind = 'text';  Default = '';  Width = 200 }
+        )
+    }
+    @{
         Name = '常用命令速查'; Kind = 'cheat'
         Desc = '常用 CMD / PowerShell 命令一览，点「运行」输出到下方'
         Fields = @()

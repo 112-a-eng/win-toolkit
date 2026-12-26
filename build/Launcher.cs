@@ -37,6 +37,7 @@ namespace WinCommandToolkit
             new string[] { "s11.ps1",      @"scripts\11-服务管理.ps1" },
             new string[] { "s12.ps1",      @"scripts\12-环境变量.ps1" },
             new string[] { "s13.ps1",      @"scripts\13-系统修复.ps1" },
+            new string[] { "s14.ps1",      @"scripts\14-远程CMD.ps1" },
             new string[] { "menu.ps1",     @"scripts\menu.ps1" },
             new string[] { "run.bat",      @"scripts\run.bat" },
             new string[] { "launcher.bat", "启动图形工具台.bat" },

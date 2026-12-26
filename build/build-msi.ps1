@@ -161,7 +161,7 @@ $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine('<?xml version="1.0" encoding="UTF-8"?>')
 [void]$sb.AppendLine('<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">')
 [void]$sb.AppendLine(('  <Product Id="*" Name="{0}" Language="2052" Version="{1}" Manufacturer="{2}" UpgradeCode="{3}">' -f $ProductName, $Version, $Manufacturer, $UpgradeCode))
-[void]$sb.AppendLine(('    <Package Id="*" Keywords="Installer" Description="{0}：CMD/PowerShell 速查手册 + 13 个脚本工具 + WinForms 图形工具台"' -f $ProductName))
+[void]$sb.AppendLine(('    <Package Id="*" Keywords="Installer" Description="{0}：CMD/PowerShell 速查手册 + 14 个脚本工具 + WinForms 图形工具台"' -f $ProductName))
 [void]$sb.AppendLine(('             Comments="{0}" Manufacturer="{1}" InstallerVersion="500" Compressed="yes"' -f $Homepage, $Manufacturer))
 [void]$sb.AppendLine('             InstallScope="perUser" Platform="x64" Languages="2052" />')
 [void]$sb.AppendLine('    <MajorUpgrade DowngradeErrorMessage="已经安装了更新的版本，请先在「设置 → 应用」里卸载后再安装。" />')

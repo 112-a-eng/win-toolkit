@@ -28,6 +28,7 @@ $items = @(
     [pscustomobject]@{ Key = '11'; Name = '服务管理';     File = '11-服务管理.ps1';   Hint = '查询 / 筛选 / 启停服务' }
     [pscustomobject]@{ Key = '12'; Name = '环境变量';     File = '12-环境变量.ps1';   Hint = '查看 / 修改用户级与系统级变量' }
     [pscustomobject]@{ Key = '13'; Name = '系统修复';     File = '13-系统修复.ps1';   Hint = 'SFC / DISM / DNS / 网络 / 缓存' }
+    [pscustomobject]@{ Key = '14'; Name = '远程CMD';      File = '14-远程CMD.ps1';    Hint = '两台电脑互执行命令，口令认证' }
 )
 
 # 非交互环境（-NonInteractive / 管道调用）下 Read-Host 会报错，这里统一兜底，避免菜单死循环
